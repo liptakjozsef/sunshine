@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Napfényes Boldog Új Évet! 🥂☀️</title>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -14,6 +13,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; overflow-x: hidden; padding: 20px 15px;
+    user-select: none;
   }
   .nap-tarolo { cursor: pointer; margin-bottom: 6px; z-index: 20; }
   .sajat-nap {
@@ -34,12 +34,51 @@
   }
   p {
     font-size: 17px; max-width: 500px; line-height: 1.5; color: #f5eedc;
-    margin-bottom: 12px; z-index: 20;
+    margin-bottom: 16px; z-index: 20;
   }
-  model-viewer {
-    width: 320px; height: 320px; max-width: 85vw; margin: 5px auto;
-    cursor: grab; z-index: 25;
+
+  /* A saját cicád fotójának kerete és animációja */
+  .cica-keret {
+    position: relative;
+    width: 260px; height: 260px; max-width: 80vw; max-height: 80vw;
+    margin: 5px auto 12px auto;
+    border-radius: 50%;
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.45);
+    overflow: hidden;
+    cursor: grab;
+    z-index: 25;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
+  .cica-keret:active {
+    cursor: grabbing;
+  }
+  .cica-keret.dorombol-anim {
+    border-color: #ffb347;
+    box-shadow: 0 0 45px rgba(255, 179, 71, 0.9);
+    animation: dorombRezeg 0.25s infinite alternate;
+  }
+  @keyframes dorombRezeg {
+    0% { transform: scale(1.03) rotate(-1.5deg); }
+    100% { transform: scale(1.03) rotate(1.5deg); }
+  }
+  .cica-keret img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .szivecske {
+    position: absolute;
+    font-size: 22px;
+    pointer-events: none;
+    animation: szivFelszall 1s ease-out forwards;
+    z-index: 30;
+  }
+  @keyframes szivFelszall {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-70px) scale(1.4); }
+  }
+
   #dorombol {
     font-size: 20px; min-height: 28px; color: #ffb347; font-weight: bold;
     margin-top: 4px; z-index: 20;
@@ -69,16 +108,56 @@
   <h1>Boldog Új Évet! 🥂🐾</h1>
   <p>Napsütésben, egészségben és doromboló örömökben gazdag, derűs új esztendőt kívánok!</p>
 
-  <model-viewer src="cica.glb" auto-rotate camera-controls shadow-intensity="1" onclick="simogatas()"></model-viewer>
+  <div class="cica-keret" id="cicaKeret" onclick="simogatasSzoveg()">
+    <img src="cica.jpeg" alt="Az én cicám">
+  </div>
 
   <div id="dorombol"></div>
-  <div class="tipp">☀️ Kattints a Napra • 🐾 Forgasd és simogasd meg a cicát!</div>
+  <div class="tipp">☀️ Kattints a Napra • 🐾 Simogasd meg a cicát!</div>
 
 <script>
   const hangok = ["Purrr... 😻", "Miau! ❤️", "Doromb-doromb... 🐾", "Boldog Új Évet! 🥂"];
-  function simogatas() {
+  const cicaKeret = document.getElementById("cicaKeret");
+  let dorombIdozito;
+  let utolsoSzovegIdo = 0;
+
+  function simogatasSzoveg() {
     document.getElementById("dorombol").textContent = hangok[Math.floor(Math.random() * hangok.length)];
   }
+
+  function simogatasMozgas(e) {
+    cicaKeret.classList.add("dorombol-anim");
+    clearTimeout(dorombIdozito);
+
+    // Szöveg frissítése, ha már eltelt legalább 1,5 másodperc
+    const most = Date.now();
+    if (most - utolsoSzovegIdo > 1500) {
+      simogatasSzoveg();
+      utolsoSzovegIdo = most;
+    }
+
+    // Szívecskék felszállása simogatás közben
+    if (Math.random() > 0.72) {
+      const sziv = document.createElement("div");
+      sziv.className = "szivecske";
+      sziv.textContent = Math.random() > 0.3 ? "❤️" : "🐾";
+      const rect = cicaKeret.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      sziv.style.left = (x - 10) + "px";
+      sziv.style.top = (y - 10) + "px";
+      cicaKeret.appendChild(sziv);
+      setTimeout(() => sziv.remove(), 1000);
+    }
+
+    dorombIdozito = setTimeout(() => {
+      cicaKeret.classList.remove("dorombol-anim");
+    }, 400);
+  }
+
+  cicaKeret.addEventListener("mousemove", simogatasMozgas);
+  cicaKeret.addEventListener("touchmove", simogatasMozgas);
+
   function felragyog() {
     const nap = document.getElementById('napKep');
     nap.classList.add('ragyog');
