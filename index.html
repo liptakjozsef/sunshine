@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Napfényes Boldog Új Évet! 🥂☀️</title>
+<script type="module" src="https://googleapis.com"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -18,17 +19,17 @@
     justify-content: center;
     text-align: center;
     overflow-x: hidden;
-    padding: 25px 15px;
+    padding: 20px 15px;
   }
 
   .nap-tarolo {
     cursor: pointer;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     z-index: 20;
   }
 
   .sajat-nap {
-    width: 150px;
+    width: 130px;
     animation: lebeges 4s ease-in-out infinite alternate;
     filter: brightness(1.1) drop-shadow(0 0 22px rgba(255, 165, 0, 0.8));
     transition: transform 0.4s ease, filter 0.4s ease;
@@ -46,36 +47,46 @@
   }
 
   h1 {
-    font-size: 34px;
+    font-size: 32px;
     color: #ffd700;
     letter-spacing: 1.5px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
     z-index: 20;
   }
 
   p {
-    font-size: 18px;
+    font-size: 17px;
     max-width: 500px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: #f5eedc;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     z-index: 20;
   }
 
-  .boroshordo {
-    width: 280px;
-    max-width: 80vw;
-    border-radius: 14px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
-    margin-bottom: 16px;
+  model-viewer {
+    width: 320px;
+    height: 320px;
+    max-width: 85vw;
+    margin: 5px auto;
+    cursor: grab;
+    z-index: 25;
+  }
+
+  #dorombol {
+    font-size: 20px;
+    min-height: 28px;
+    color: #ffb347;
+    font-weight: bold;
+    margin-top: 4px;
     z-index: 20;
   }
 
   .tipp {
     font-size: 13px;
     color: rgba(255, 215, 0, 0.65);
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
+    margin-top: 8px;
     z-index: 20;
   }
 
@@ -114,14 +125,27 @@
     <img id="napKep" class="sajat-nap" src="sun.png" alt="Újévi Nap">
   </div>
 
-  <h1>Boldog Új Évet! 🥂</h1>
-  <p>Napsütésben, egészségben és jó borokban gazdag, derűs új esztendőt kívánok!</p>
+  <h1>Boldog Új Évet! 🥂🐾</h1>
+  <p>Napsütésben, egészségben és doromboló örömökben gazdag, derűs új esztendőt kívánok!</p>
 
-  <img class="boroshordo" src="boroshordo.png" alt="Újévi boroshordó">
+  <model-viewer
+    src="cica.glb"
+    auto-rotate
+    camera-controls
+    shadow-intensity="1"
+    onclick="simogatas()">
+  </model-viewer>
 
-  <div class="tipp">☀️ Kattints a Napra a ragyogásért ☀️</div>
+  <div id="dorombol"></div>
+  <div class="tipp">☀️ Kattints a Napra • 🐾 Forgasd és simogasd meg a cicát!</div>
 
 <script>
+  const hangok = ["Purrr... 😻", "Miau! ❤️", "Doromb-doromb... 🐾", "Boldog Új Évet! 🥂"];
+  function simogatas() {
+    const szoveg = hangok[Math.floor(Math.random() * hangok.length)];
+    document.getElementById("dorombol").textContent = szoveg;
+  }
+
   function felragyog() {
     const nap = document.getElementById('napKep');
     nap.classList.add('ragyog');
