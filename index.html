@@ -177,31 +177,7 @@
     setTimeout(() => csepp.remove(), 9000);
   }
   setInterval(ujFenycsepp, 500);
-
-  function createMatuaBottle() {
-    const bottle = document.createElement("img");
-    bottle.src = "matua.png";
-    bottle.classList.add("falling-bottle");
-    bottle.style.left = Math.random() * Math.max(50, window.innerWidth - 60) + "px";
-    bottle.style.width = (60 + Math.random() * 33) + "px";
-    document.body.appendChild(bottle);
-    const fallDuration = 5500 + Math.random() * 4000;
-    const spinDirection = Math.random() < 0.5 ? 1 : -1;
-    let start = Date.now();
-    function fall() {
-      const progress = (Date.now() - start) / fallDuration;
-      bottle.style.top = (-120 + progress * (window.innerHeight + 240)) + "px";
-      const sway = Math.sin(progress * 4) * 25;
-      const rotate = progress * 360 * spinDirection;
-      bottle.style.transform = `translateX(${sway}px) rotate(${rotate}deg)`;
-      if (progress < 1) requestAnimationFrame(fall);
-      else bottle.remove();
-    }
-    fall();
-  }
-  createMatuaBottle();
-  setTimeout(createMatuaBottle, 700);
-  setInterval(createMatuaBottle, 1600);
+  
 </script>
 </body>
 </html>
